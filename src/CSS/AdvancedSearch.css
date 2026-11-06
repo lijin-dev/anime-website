@@ -1,0 +1,295 @@
+.adv{
+    margin: 1rem;
+    color: white;
+}
+
+.advpanel{
+    margin-bottom: 1rem;
+}
+
+.advgrid{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+.advfield{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.advlabel{
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Your global * rule sets a black background on every element,
+   so the controls get their own background here. */
+.adv select{
+    width: 100%;
+    padding: 0.85rem 2.4rem 0.85rem 1rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+    font: inherit;
+    font-size: 0.95rem;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #9a9a9a 50%),
+        linear-gradient(135deg, #9a9a9a 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.adv select:focus-visible,
+.adv select:hover{
+    border-color: #f5a142;
+    outline: none;
+}
+
+.advrange{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+}
+
+.advrange input{
+    width: 100%;
+    accent-color: #a78bfa;
+    cursor: pointer;
+}
+
+.advrangevalue{
+    color: #9a9a9a;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Apply / Reset / Collapse */
+.advactions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.advactionbutton{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 7.5rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.advactionbutton:hover,
+.advactionbutton:focus-visible{
+    border-color: #f5a142;
+    background-color: #1d1d1d;
+    outline: none;
+}
+
+.advactionlabel{
+    color: #9a9a9a;
+    font-size: 0.85rem;
+}
+
+.advactionicon{
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.advquery{
+    margin-bottom: 1rem;
+    color: #b5b5b5;
+    font-size: 1rem;
+}
+
+.advstatus{
+    margin: 1rem 0;
+    color: #9a9a9a;
+}
+
+/* Results */
+.advresults{
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    list-style: none;
+}
+
+.advcard{
+    display: block;
+    color: white;
+    text-decoration: none;
+}
+
+.advposter{
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+}
+
+.advposter img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.advcard:hover .advposter img,
+.advcard:focus-visible .advposter img{
+    transform: scale(1.03);
+    filter: brightness(0.85);
+}
+
+.advcard:focus-visible{
+    outline: 2px solid #f5a142;
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+.advinfo{
+    margin-top: 0.7rem;
+}
+
+.advtitle{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.advtitle > span:last-child{
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.advcard:hover .advtitle{
+    color: #f5a142;
+}
+
+.advdot{
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: #38bdf8;
+}
+
+.advbadges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.advpill{
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #8a8a8a;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Paging */
+.advpager{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+}
+
+.advpagerbutton,
+.advpagernumber{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+}
+
+.advpagerbutton{
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.advpagerbutton:hover:not(:disabled),
+.advpagerbutton:focus-visible{
+    border-color: #f5a142;
+    outline: none;
+}
+
+.advpagerbutton:disabled{
+    color: #5a5a5a;
+    cursor: not-allowed;
+}
+
+.advpagernumber{
+    padding: 0 1rem;
+    color: #9a9a9a;
+    font-weight: 600;
+}
+
+@media (max-width: 1300px){
+    .advgrid{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .advresults{
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px){
+    .advresults{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px){
+    .advgrid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .advresults{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px){
+    .advgrid{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .advresults{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

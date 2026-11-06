@@ -1,0 +1,216 @@
+/* Your global * rule sets a black background on every element,
+   so reset it inside the hero (this rule must stay first). */
+.hero *{
+    background-color: transparent;
+}
+
+.hero{
+    position: relative;
+    height: clamp(340px, 38vw, 480px);
+    margin: 1rem;
+    overflow: hidden;
+    border: 1px solid #1f1f1f;
+    border-radius: 16px;
+    background-color: #0a0a0a;
+}
+
+.heroslide{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.heroslideactive{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.heroimage{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.herofade{
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.1) 100%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent 60%);
+}
+
+.heropill{
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #2c2c2c;
+    border-radius: 999px;
+    background-color: rgba(10, 18, 28, 0.75);
+    backdrop-filter: blur(6px);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.herostatus{
+    position: absolute;
+    top: 1.25rem;
+    left: 1.5rem;
+    border-radius: 8px;
+}
+
+.herobottom{
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.heroinfo{
+    max-width: 60%;
+    min-width: 0;
+}
+
+.herobadges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.herotitle{
+    margin-bottom: 0.5rem;
+    background-image: linear-gradient(90deg, #f5a142, #fbd6a9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.herodescription{
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #b5b5b5;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.heroactions{
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.75rem;
+}
+
+.herobutton{
+    padding: 0.8rem 1.4rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 999px;
+    background-color: black;
+    color: white;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.herobutton:hover{
+    border-color: #f5a142;
+    background-color: #1a1a1a;
+}
+
+.heronav{
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.heronavbutton,
+.herocounter{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.6rem;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    background-color: rgba(10, 18, 28, 0.75);
+    backdrop-filter: blur(6px);
+    color: white;
+}
+
+.heronavbutton{
+    width: 2.6rem;
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.heronavbutton:hover{
+    background-color: #1a1a1a;
+}
+
+.herocounter{
+    min-width: 5rem;
+    padding: 0 1rem;
+    font-weight: 600;
+}
+
+.herocounter small{
+    margin-left: 0.3rem;
+    font-size: 0.7rem;
+}
+
+.herobutton:focus-visible,
+.heronavbutton:focus-visible{
+    outline: 2px solid #f5a142;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px){
+    .hero{
+        height: 420px;
+    }
+
+    .heroslide{
+        padding: 1rem;
+    }
+
+    .herobottom{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .heroinfo{
+        max-width: 100%;
+    }
+
+    .herostatus{
+        top: 1rem;
+        left: 1rem;
+    }
+
+    .heronav{
+        top: 1rem;
+        right: 1rem;
+    }
+}

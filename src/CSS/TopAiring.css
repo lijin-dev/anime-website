@@ -1,0 +1,160 @@
+/* Your global * rule sets a black background on every element,
+   so reset it inside the panel (this rule must stay first). */
+.topairing *{
+    background-color: transparent;
+}
+
+.topairing{
+    padding: 1.25rem 1rem;
+    border: 1px solid #1f1f1f;
+    border-radius: 16px;
+    background-color: #0d0d0d;
+    color: white;
+}
+
+.topairingtitle{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.topairingarrow{
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.topairingstatus{
+    margin-bottom: 0.75rem;
+    color: #9a9a9a;
+    font-size: 0.9rem;
+}
+
+.topairinglist{
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    list-style: none;
+}
+
+.topairingitem{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-right: 0.9rem;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #161616;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.topairingitem:hover,
+.topairingitem:focus-visible{
+    background-color: #14202c;
+    outline: none;
+}
+
+.topairingitem:focus-visible{
+    box-shadow: 0 0 0 2px #f5a142;
+}
+
+.topairingthumb{
+    display: block;
+    flex-shrink: 0;
+    width: 4.2rem;
+    height: 6rem;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.topairingbody{
+    flex: 1;
+    min-width: 0;
+}
+
+.topairingname{
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.topairingdot{
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background-color: #a3e635;
+}
+
+.topairingtext{
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.topairingitem:hover .topairingtext,
+.topairingitem:focus-visible .topairingtext{
+    color: #f5a142;
+}
+
+.topairingbadges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.topairingpill{
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #9a9a9a;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.topairingmore{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.6rem;
+    padding: 0.5rem;
+    border: 1px solid #1f1f1f;
+    border-radius: 10px;
+    background-color: #161616;
+    color: #9a9a9a;
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.topairingmore:hover,
+.topairingmore:focus-visible{
+    border-color: #f5a142;
+    color: white;
+    outline: none;
+}
+
+.topairingchevron{
+    display: inline-block;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.topairingchevronopen{
+    transform: rotate(180deg);
+}

@@ -1,0 +1,163 @@
+/* Your global * rule sets a black background on every element,
+   so reset it inside the schedule (this rule must stay first). */
+.schedule *{
+    background-color: transparent;
+}
+
+.schedule{
+    color: white;
+}
+
+.scheduleeyebrow{
+    color: #9a9a9a;
+    font-size: 1.1rem;
+}
+
+.scheduletitle{
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.scheduledays{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.25rem 0 0.75rem;
+    gap: 0.75rem;
+}
+
+.scheduleday{
+    border: none;
+    color: #4a4a4a;
+    font-size: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.scheduleday:hover,
+.scheduleday:focus-visible{
+    color: #9a9a9a;
+    outline: none;
+}
+
+.scheduleslash{
+    color: #3a3a3a;
+    font-size: 2rem;
+}
+
+.schedulecurrent{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+}
+
+.schedulecurrentday{
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.schedulecurrentdate{
+    color: #9a9a9a;
+}
+
+.schedulemeta{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    gap: 0.5rem;
+    color: #7a7a7a;
+    font-size: 0.8rem;
+}
+
+.schedulereset{
+    padding: 0.2rem 0.6rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 999px;
+    background-color: #141414;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.schedulereset:hover,
+.schedulereset:focus-visible{
+    border-color: #f5a142;
+    outline: none;
+}
+
+.schedulebox{
+    max-height: 30rem;
+    overflow-y: auto;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    background-color: #0d0d0d;
+}
+
+.schedulestatus{
+    padding: 1rem;
+    color: #9a9a9a;
+    font-size: 0.9rem;
+}
+
+.schedulelist{
+    list-style: none;
+}
+
+.scheduleitem{
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #1a1a1a;
+    gap: 0.75rem;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.schedulelist li:last-child .scheduleitem{
+    border-bottom: none;
+}
+
+.scheduleitem:hover,
+.scheduleitem:focus-visible{
+    background-color: #141414;
+    outline: none;
+}
+
+.scheduletime{
+    color: #7a7a7a;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.scheduletext{
+    overflow: hidden;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.scheduleitem:hover .scheduletext,
+.scheduleitem:focus-visible .scheduletext{
+    color: #f5a142;
+}
+
+.schedulebadge{
+    padding: 0.2rem 0.6rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #141414;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}

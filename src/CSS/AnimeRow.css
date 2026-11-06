@@ -1,0 +1,36 @@
+/* The row itself is the stacking context, so the backdrop sits behind the text */
+.animerow{
+    position: relative;
+    isolation: isolate;
+}
+
+/* Your global * rule sets a black background on every element,
+   so the backdrop's colour is reset here (two classes beat the *). */
+.animerow .topairingbg{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: transparent;
+    background-image:
+        linear-gradient(to right, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.55) 55%, rgba(10, 10, 10, 0.85) 100%),
+        var(--rowbg, none);
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* Colour comes back when the row is hovered or focused */
+.animerow:hover .topairingbg,
+.animerow:focus-visible .topairingbg{
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .animerow .topairingbg{
+        transition: none;
+    }
+}

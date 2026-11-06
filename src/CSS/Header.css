@@ -1,0 +1,113 @@
+.siteheader{
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #1f1f1f;
+    background-color: black;
+    gap: 1rem;
+}
+
+.siteheaderleft{
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 1rem;
+}
+
+.siteheadercenter{
+    min-width: 0;
+}
+
+.siteheaderright{
+    justify-self: end;
+}
+
+.sitebrand{
+    display: inline-flex;
+    align-items: flex-end;
+    color: white;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.sitebrand small{
+    margin-left: 2px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.sitebrand:focus-visible{
+    outline: 2px solid #f5a142;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* Higher specificity so it also wins inside the search box row */
+.siteheader .sitebutton{
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.siteheader .sitebutton:hover:not(:disabled),
+.siteheader .sitebutton:focus-visible{
+    border-color: #f5a142;
+    background-color: #1d1d1d;
+    outline: none;
+}
+
+.siteheader .sitebutton:disabled{
+    color: #5a5a5a;
+    cursor: wait;
+}
+
+.siteheadererror{
+    position: absolute;
+    right: 1rem;
+    bottom: -2.4rem;
+    z-index: 60;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #3a2222;
+    border-radius: 8px;
+    background-color: #1a0f0f;
+    color: #f5b5b5;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 800px){
+    .siteheader{
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.75rem;
+    }
+
+    .siteheaderleft{
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .siteheaderright{
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .siteheadercenter{
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
