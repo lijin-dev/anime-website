@@ -1,0 +1,149 @@
+.genrebar{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 1rem 1.5rem;
+}
+
+/* The wrapper holds the scrolling track and the fade overlays */
+.genretrackwrap{
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.genretrackwrap::before,
+.genretrackwrap::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.genretrackwrap::before{
+    left: 0;
+    background: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.genretrackwrap::after{
+    right: 0;
+    background: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.genretrackwrap.showleft::before,
+.genretrackwrap.showright::after{
+    opacity: 1;
+}
+
+.genretrack{
+    display: flex;
+    width: 100%;
+    gap: 0.6rem;
+    padding: 0.2rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.genretrack::-webkit-scrollbar{
+    display: none;
+}
+
+.genrechip{
+    flex-shrink: 0;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid #1f1f1f;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.genrechip:hover{
+    border-color: #333333;
+    background-color: #1d1d1d;
+}
+
+.genrechipactive,
+.genrechipactive:hover{
+    border-color: #3b3566;
+    background-color: #2a2640;
+    color: #a78bfa;
+}
+
+.genrechip:focus-visible,
+.genrearrow:focus-visible{
+    outline: 2px solid #f5a142;
+    outline-offset: 2px;
+}
+
+.genrearrow{
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid #262626;
+    border-radius: 50%;
+    background-color: #141414;
+    color: white;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.genrearrow:hover:not(:disabled){
+    border-color: #f5a142;
+}
+
+.genrearrow:disabled{
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Shown in the grid toolbar while a genre is selected */
+.genrebadge{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid #3b3566;
+    border-radius: 10px;
+    background-color: #2a2640;
+    color: #a78bfa;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.genrebadge button{
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.genrebadge button:focus-visible{
+    outline: 2px solid #f5a142;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .genretrackwrap::before,
+    .genretrackwrap::after,
+    .genretrack{
+        transition: none;
+        scroll-behavior: auto;
+    }
+}

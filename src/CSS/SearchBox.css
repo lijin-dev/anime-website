@@ -1,0 +1,223 @@
+/* Your global * rule sets a black background on every element,
+   so reset it inside the search box (this rule must stay first). */
+.searchbox *{
+    background-color: transparent;
+}
+
+.searchbox{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+}
+
+.searchcombo{
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.searchfield{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.9rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: #9a9a9a;
+    transition: border-color 0.2s ease;
+}
+
+.searchfield:focus-within{
+    border-color: #f5a142;
+}
+
+.searchicon{
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.searchinput{
+    flex: 1;
+    min-width: 0;
+    padding: 0.85rem 0;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.searchinput::placeholder{
+    color: #7a7a7a;
+}
+
+.searchclear{
+    padding: 0.25rem;
+    border: none;
+    color: #9a9a9a;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.searchclear:hover,
+.searchclear:focus-visible{
+    color: white;
+    outline: none;
+}
+
+.searchshortcut{
+    color: #9a9a9a;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.searchsubmit{
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    background-color: #141414;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.searchsubmit:hover,
+.searchsubmit:focus-visible{
+    border-color: #f5a142;
+    background-color: #1d1d1d;
+    outline: none;
+}
+
+.searchdropdown{
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    left: 0;
+    z-index: 50;
+    overflow: hidden;
+    border: 1px solid #262626;
+    border-radius: 14px;
+    background-color: #121212;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.searchstatus{
+    padding: 1rem;
+    color: #9a9a9a;
+    font-size: 0.9rem;
+}
+
+.searchlist{
+    list-style: none;
+}
+
+.searchoption{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0.9rem;
+    color: white;
+    cursor: pointer;
+}
+
+.searchoptionactive{
+    background-color: #1b1b1b;
+}
+
+.searchthumb{
+    display: block;
+    flex-shrink: 0;
+    width: 3.2rem;
+    height: 4rem;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.searchbody{
+    flex: 1;
+    min-width: 0;
+}
+
+.searchtitle{
+    overflow: hidden;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.searchoptionactive .searchtitle{
+    color: #f5a142;
+}
+
+.searchbadges{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.searchpill{
+    padding: 0.15rem 0.6rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #8a8a8a;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.searchfooter{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-top: 1px solid #1f1f1f;
+}
+
+.searchhints{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: #7a7a7a;
+    font-size: 0.8rem;
+}
+
+.searchviewall{
+    margin-left: auto;
+    padding: 0.3rem 0.5rem;
+    border: none;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.searchviewall:hover,
+.searchviewall:focus-visible{
+    color: #f5a142;
+    outline: none;
+}
+
+@media (max-width: 600px){
+    .searchbox{
+        max-width: none;
+    }
+
+    .searchhints{
+        display: none;
+    }
+}

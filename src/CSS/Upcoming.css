@@ -1,0 +1,9 @@
+/* Upcoming reuses the Top Airing panel styles (TopAiring.css);
+   these are only the differences. */
+.upcoming .topairingdot{
+    background-color: #ffa500;
+}
+
+.upcoming .upcomingicon{
+    flex-shrink: 0;
+}
